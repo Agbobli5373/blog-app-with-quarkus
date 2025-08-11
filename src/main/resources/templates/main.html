@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- You can pass parameters from your templates to your main template and insert them -->
+    <title>{#insert title/}</title>
+    <style type="text/css">
+      .head {
+        border-bottom: 1px solid black;
+        margin-bottom: 1em;
+      }
+      .head div {
+        display: inline-block;
+        margin: 0.5em;
+      }
+    </style>
+    {#insert moreStyles /} {#insert moreScripts /}
+  </head>
+  <body>
+    <div class="head">
+      <!-- You can make links to actions using the uri: namespace -->
+      <div><a href="{uri:Todos.index}">Index</a></div>
+      <div><a href="{uri:Todos.todos}">Todos</a></div>
+      <div><a href="{uri:AuthController.register}">Register</a></div>
+      <div><a href="{uri:AuthController.login}">Login</a></div>
+      <div><a href="{uri:UserController.profile}">Profile</a></div>
+      <div>
+        <form
+          method="post"
+          action="{uri:AuthController.logout}"
+          style="display: inline"
+        >
+          <button
+            type="submit"
+            style="
+              background: none;
+              border: none;
+              color: blue;
+              text-decoration: underline;
+              cursor: pointer;
+            "
+          >
+            Logout
+          </button>
+        </form>
+      </div>
+    </div>
+    <!-- This inserts the body of your templates -->
+    {#insert /}
+  </body>
+</html>
